@@ -1,4 +1,4 @@
-# Slotty Pammies Casino (play build)
+# Pammie's Casino (play build)
 
-Built files only: the no-threads Godot 4.7.2 web export of Slotty Pammies Casino (source is private, commit 0bf9665).
+Built on the Newmann Engine. Playable files only.
 A walk-around casino night for grown-ups. 21+. Play coins only: no real money, no purchases, no prizes, no cash-out.
