@@ -141,6 +141,27 @@ track lead lead . . . . a5:2 c6:2 d6:6 . . . . . . . . b5:2 d6:2 f6:6 . . . . . 
 mood calm keys bass ride:.8 brush:.8 kick:.7 lead:.6 lp 9000
 mood cabinet keys:.8 bass ride:.7 brush:.6 kick:.6 lp 7000`;
 
+// New Art Deco casino track (pass 4b), written in Tunescript and rendered offline by the
+// Audio System's synthTune. Normal casino pace (bpm 116), 8-bar seamless loop.
+const DECO_TUNE = `bpm 116; seed 7; bars 8; vol 1.9
+inst piano fm 1 2.2 a .003 d .45 s .18 r .18 lp 5200 v .6 wet .18 det 3 pan -.12
+inst bass pluck lp 1500 v 1.2 oct 0 pan .05
+inst hat hat v .26 hum .004 pan .28
+inst snare snare v .2 lp 5200 wet .15 pan -.1
+inst kick kick v .42
+inst lead pulse .25 a .01 d .22 s .45 r .12 lp 3600 v .3 wet .3 echo .5 .3 .25 pan .25
+inst brass saw a .02 d .3 s .55 r .15 lp 2800 v .26 wet .3 pan -.25
+track keys piano c4+e4+g4+a4:2 . e4+g4+a4+c5:2 . . . c4+e4+g4+a4:2 . a3+c#4+e4+g4:2 . c#4+e4+g4+a4:2 . . . a3+c#4+e4+g4:2 . d4+f4+a4+c5:2 . f4+a4+c5+d5:2 . . . d4+f4+a4+c5:2 . g3+b3+d4+f4:2 . b3+d4+f4+g4:2 . . . g3+b3+d4+f4:2 . c4+e4+g4+a4:2 . e4+g4+a4+c5:2 . . . c4+e4+g4+a4:2 . e3+g#3+b3+d4:2 . g#3+b3+d4+e4:2 . . . e3+g#3+b3+d4:2 . a3+c4+e4+g4:2 . c4+e4+g4+a4:2 . . . a3+c4+e4+g4:2 . g3+b3+d4+f4:2 . b3+d4+f4+g4:2 . . . d4+f4+g4+b4:2 .
+track bass bass c2:2 . g2:2 . c3:2 . g2:2 . a1:2 . e2:2 . a2:2 . g2:2 . d2:2 . a2:2 . d3:2 . a2:2 . g1:2 . d2:2 . g2:2 . f2:2 . c2:2 . g2:2 . e2:2 . c2:2 . g#2:2 . b2:2 . d3:2 . b2:2 . a1:2 . e2:2 . a2:2 . c3:2 . e2:2 . g1:2 . d2:2 . f2:2 . g2:2 . b2:2 .
+track hat hat [x . x x]*32
+track snare snare [. . . . x . . . . . . . x . . .]*8
+track kick kick [x . . . . . x . . . x . . . . .]*8
+track brass brass . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . g4+b4+d5:2 . . . f4+a4+c5:2 . . . e4+g4+b4:4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . a4+c5+e5:2 . . . g4+b4+d5:2 . . . f4+a4+b4+d5:4 . . . . . . . .
+track lead lead e5:2 g5:2 a5:2 c6:2 a5:2 g5:2 e5:2 d5:2 e5:4 . . c5:2 d5:2 e5:2 g5:2 a5:6 . . g5:2 e5:2 d5:2 c5:2 d5:2 e5:2 g5:4 e5:4 c5:4 d5:4 e5:2 g5:2 a5:2 c6:2 d6:2 c6:2 a5:2 g5:2 a5:4 . . e5:2 g5:2 a5:2 b5:2 c6:4 b5:2 a5:2 g#5:2 e5:2 d5:4 e5:2 g5:2 a5:2 c6:2 e6:4 d6:2 c6:2 a5:2 g5:2 f5:2 d5:2 b4:2 d5:2 f5:2 g5:2
+mood calm keys bass hat snare kick brass:.8 lead lp 11000
+mood cabinet keys:.85 bass hat:.9 snare:.8 kick brass:.7 lead:.85 lp 9500`;
+
+
 // ---------- Cinematic Kit v1 Peak Showcase Script (1280x720 world) ----------
 const PS_POS = { x: FLOOR_SLOTS[5].x, y: FLOOR_SLOTS[5].y }; // Pacific Sundown (cabinet index 5)
 const PEAK_GRID = [
@@ -225,7 +246,8 @@ const lighting = engine.lighting || lightingSystem.createLighting(ctx, { width: 
 const cam = engine.camera || sidescrollCamera.createCamera({ viewW: W, viewH: H, worldW: W, worldH: H });
 const toasts = engine.toasts || uiSystem.createToasts({ max: 4, defaultDuration: 2.8 });
 const dirty = uiSystem.createDirty ? uiSystem.createDirty() : null;
-const store = saveSystem.createSave("pammies_casino_new");
+// Save System createSave takes { name }; a bare string falls back to the default key gt:save:splazetown shared with s1/game.
+const store = saveSystem.createSave({ name: "pammies_casino_new" });
 const rng = mulberry32(SEED * 97 + 13);
 
 const input = inputSystem.createInput(`
@@ -245,15 +267,27 @@ action turbo KeyT
 // ---------- Engine Audio System (s1 Casino Soundscape) ----------
 const PLAYS = {};
 let audio = null;
+// Engine audio (SFX + ambience) plays through a master gain so mute silences already-scheduled
+// buffers immediately; the adapter otherwise schedules them slightly ahead of playback.
+let engineAC = null;
+let engineOut = null;
+try {
+  const AC0 = window.AudioContext || window.webkitAudioContext;
+  if (AC0) {
+    engineAC = new AC0();
+    engineOut = engineAC.createGain();
+    engineOut.connect(engineAC.destination);
+  }
+} catch (_) { engineAC = null; engineOut = null; }
 let audioUnlocked = false;
+let audioClockT0 = null;
+let audioClockLive = false;
 try {
   audio = audioSystem.createAudio(
     { sound: CASINO_SOUND, tunes: { casino: CASINO_TUNE } },
-    { ac: () => new (window.AudioContext || window.webkitAudioContext)() }
+    { ac: () => engineAC, out: engineOut }
   );
-  if (audio && audio.music && typeof audio.music.play === "function") {
-    audio.music.play("casino", "calm");
-  }
+  // Old Tunescript music path removed (pass 4b); the new track plays through startDecoMusic().
 } catch (_) {
   audio = null;
 }
@@ -265,16 +299,15 @@ function applyAudioSettings() {
   const sVol = muted ? 0 : Math.max(0, Math.min(1, Number(G.settings.sfx) / 10));
   const aVol = muted ? 0 : sVol * 0.75;
   try {
-    if (typeof audio.setMute === "function") audio.setMute(muted);
-    else if (typeof audio.mute === "function") audio.mute(muted);
+    if (typeof audio.mute === "function") audio.mute(muted);
+    // Engine SFX/ambience already handed to the AudioContext can keep sounding for a moment after a
+    // mute; suspending the engine audio while muted silences it immediately.
+    if (engineOut) { try { engineOut.gain.value = muted ? 0 : 1; } catch (_) {} }
+    applyMusicGain();
     if (typeof audio.bus === "function") {
       audio.bus("music", mVol);
       audio.bus("sfx", sVol);
       audio.bus("amb", aVol);
-    } else if (typeof audio.setVolume === "function") {
-      audio.setVolume("music", mVol);
-      audio.setVolume("sfx", sVol);
-      audio.setVolume("amb", aVol);
     }
   } catch (_) {}
 }
@@ -290,10 +323,62 @@ function stopSfx(name) {
   try { audio.stop(name); } catch (_) {}
 }
 
+// ---------- New casino music: simple, reliable playback path ----------
+// The engine renders the Tunescript loop once (synthTune); a looping Web Audio buffer source on its own
+// gain plays it straight to the speakers, started inside the first user gesture.
+let musicPCM = null;
+let musicCtx = null;
+let musicGain = null;
+let musicSrc = null;
+function renderDecoMusic() {
+  if (musicPCM || typeof audioSystem.synthTune !== "function") return;
+  try {
+    const st = audioSystem.synthTune(DECO_TUNE, 48000);
+    const L = new Float32Array(st.N);
+    for (const k of Object.keys(st.stems)) { const D = st.stems[k]; for (let i = 0; i < st.N; i++) L[i] += D[i]; }
+    musicPCM = { data: L, rate: st.rate || 48000 };
+  } catch (_) { musicPCM = null; }
+}
+function musicLevel() {
+  if (!G || G.settings.mute) return 0;
+  return Math.max(0, Math.min(1, Number(G.settings.music) / 10)) * 0.8;
+}
+function applyMusicGain() {
+  if (!musicGain) return;
+  try { musicGain.gain.value = musicLevel(); } catch (_) {}
+}
+function startDecoMusic() {
+  try {
+    if (!musicCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      musicCtx = new AC();
+      musicGain = musicCtx.createGain();
+      musicGain.connect(musicCtx.destination);
+    }
+    if (musicCtx.state !== "running" && typeof musicCtx.resume === "function") { const r = musicCtx.resume(); if (r && r.catch) r.catch(() => {}); }
+    if (!musicSrc) {
+      renderDecoMusic();
+      if (!musicPCM) return;
+      const buf = musicCtx.createBuffer(2, musicPCM.data.length, musicPCM.rate);
+      buf.copyToChannel(musicPCM.data, 0);
+      buf.copyToChannel(musicPCM.data, 1);
+      musicSrc = musicCtx.createBufferSource();
+      musicSrc.buffer = buf;
+      musicSrc.loop = true;
+      musicSrc.connect(musicGain);
+      musicSrc.start();
+    }
+    applyMusicGain();
+  } catch (_) {}
+}
+renderDecoMusic();
+
 function unlockAudio() {
   if (audio && typeof audio.unlock === "function") {
     try { audio.unlock(); } catch (_) {}
   }
+  startDecoMusic();
   if (!audioUnlocked) {
     audioUnlocked = true;
     applyAudioSettings();
@@ -736,9 +821,8 @@ function buildQueue(c) {
 
 function celebrate(c, sndName, tierLevel) {
   if (typeof fx.burst === "function") {
-    fx.burst({
-      x: W * 0.5,
-      y: H * 0.45,
+    // Effects System burst(name, x, y, opts): first argument is a preset name.
+    fx.burst("sparks", W * 0.5, H * 0.45, {
       count: tierLevel >= 2 ? 44 : 18,
       speedMin: 90,
       speedMax: tierLevel >= 2 ? 320 : 190,
@@ -1467,8 +1551,10 @@ function applyLighting() {
   const soft = G.settings.lighting === "soft";
   if (typeof lighting.update === "function") lighting.update(1 / 60);
   if (typeof lighting.clear === "function") lighting.clear();
-  if (typeof lighting.setAmbient === "function") lighting.setAmbient(soft ? 0.94 : 0.88);
-  const addL = typeof lighting.add === "function" ? (o) => lighting.add(o) : () => {};
+  // Lighting System: ambient(color, amount) darkens the world; there is no setAmbient.
+  if (typeof lighting.ambient === "function") lighting.ambient("#16091c", soft ? 0.06 : 0.12);
+  // Lighting System add(sprite, opts): the sprite carries x/y, radius/intensity/color are options.
+  const addL = typeof lighting.add === "function" ? (o) => lighting.add({ x: o.x, y: o.y }, { radius: o.radius, color: o.color, intensity: o.intensity }) : () => {};
   if (S.scene === "title") {
     addL({ x: 640, y: 240, radius: 460, color: "#ffd98a", intensity: soft ? 0.25 : 0.45 });
   } else if (S.scene === "floor" || S.scene === "peak") {
@@ -1481,8 +1567,7 @@ function applyLighting() {
   } else if (S.cab) {
     addL({ x: 640, y: 360, radius: 420, color: S.cab.ui.accent, intensity: soft ? 0.16 : 0.28 });
   }
-  if (typeof lighting.render === "function") lighting.render(ctx);
-  else if (typeof lighting.draw === "function") lighting.draw(ctx);
+  if (typeof lighting.draw === "function") lighting.draw();
 }
 
 // ---------- Rendering (100% Sprite System v2.8 helpers — ZERO raw canvas calls) ----------
@@ -1772,13 +1857,26 @@ function tick(dt) {
   if (flow.step) flow.step(dt);
   if (fx.step) fx.step(dt);
   else if (fx.update) fx.update(dt);
-  if (toasts.step) {
-    toasts.step(dt);
-    const active = toasts.active ? toasts.active() : [];
-    if (!active.length) dom.toastBar.classList.remove("show");
+  // UI System v3.1 toasts: update(dt) advances, state().visible reports the current toast.
+  if (toasts && typeof toasts.update === "function") {
+    toasts.update(dt);
+    const ts = typeof toasts.state === "function" ? toasts.state() : null;
+    if (!ts || !ts.visible) dom.toastBar.classList.remove("show");
   }
   if (S.flashAlpha > 0) S.flashAlpha = Math.max(0, S.flashAlpha - dt * 1.1);
-  if (cam && typeof cam.update === "function") cam.update(dt, { x: W * 0.5, y: H * 0.5 });
+  if (cam && typeof cam.update === "function") cam.update(dt);
+  // Audio System mixes and delivers PCM to the AudioContext only when stepped.
+  // Right after unlock the AudioContext reports "running" while its currentTime is still frozen for a
+  // short while; mixing then would schedule buffers ahead and add ~1.4 s of latency to every sound,
+  // mute, and volume change. Hold the mixer until the context clock actually starts moving.
+  if (audio && typeof audio.step === "function") {
+    const ac = audio.ac;
+    if (ac && !audioClockLive) {
+      if (audioClockT0 === null) audioClockT0 = ac.currentTime;
+      if (ac.currentTime > audioClockT0 + 1e-6) audioClockLive = true;
+    }
+    if (!ac || audioClockLive) { try { audio.step(dt); } catch (_) {} }
+  }
   stepAmbient(dt);
 
   if (input.pressed("back")) {
@@ -1933,12 +2031,13 @@ dom.setMotion.addEventListener("change", () => { G.settings.motion = dom.setMoti
 dom.setMute.addEventListener("change", () => { G.settings.mute = dom.setMute.value === "on"; applyAudioSettings(); saveState(); syncDom(); });
 
 // ---------- Boot ----------
+// SplazeLoop has no step/render options: callbacks are registered with loop.on(phase, fn).
 const loop = splazeloop.createLoop({
   hz: 60,
   raf: Q.has("robot") ? null : undefined,
-  step: tick,
-  render,
 });
+loop.on("logic", () => tick(1 / 60));
+loop.on("render", () => render());
 
 async function boot() {
   syncDom();
