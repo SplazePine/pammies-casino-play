@@ -141,25 +141,22 @@ track lead lead . . . . a5:2 c6:2 d6:6 . . . . . . . . b5:2 d6:2 f6:6 . . . . . 
 mood calm keys bass ride:.8 brush:.8 kick:.7 lead:.6 lp 9000
 mood cabinet keys:.8 bass ride:.7 brush:.6 kick:.6 lp 7000`;
 
-// New Art Deco casino track (pass 4b), written in Tunescript and rendered offline by the
-// Audio System's synthTune. Normal casino pace (bpm 116), 8-bar seamless loop.
-const DECO_TUNE = `bpm 116; seed 7; bars 8; vol 1.9
-inst piano fm 1 2.2 a .003 d .45 s .18 r .18 lp 5200 v .6 wet .18 det 3 pan -.12
-inst bass pluck lp 1500 v 1.2 oct 0 pan .05
-inst hat hat v .26 hum .004 pan .28
-inst snare snare v .2 lp 5200 wet .15 pan -.1
-inst kick kick v .42
-inst lead pulse .25 a .01 d .22 s .45 r .12 lp 3600 v .3 wet .3 echo .5 .3 .25 pan .25
-inst brass saw a .02 d .3 s .55 r .15 lp 2800 v .26 wet .3 pan -.25
-track keys piano c4+e4+g4+a4:2 . e4+g4+a4+c5:2 . . . c4+e4+g4+a4:2 . a3+c#4+e4+g4:2 . c#4+e4+g4+a4:2 . . . a3+c#4+e4+g4:2 . d4+f4+a4+c5:2 . f4+a4+c5+d5:2 . . . d4+f4+a4+c5:2 . g3+b3+d4+f4:2 . b3+d4+f4+g4:2 . . . g3+b3+d4+f4:2 . c4+e4+g4+a4:2 . e4+g4+a4+c5:2 . . . c4+e4+g4+a4:2 . e3+g#3+b3+d4:2 . g#3+b3+d4+e4:2 . . . e3+g#3+b3+d4:2 . a3+c4+e4+g4:2 . c4+e4+g4+a4:2 . . . a3+c4+e4+g4:2 . g3+b3+d4+f4:2 . b3+d4+f4+g4:2 . . . d4+f4+g4+b4:2 .
-track bass bass c2:2 . g2:2 . c3:2 . g2:2 . a1:2 . e2:2 . a2:2 . g2:2 . d2:2 . a2:2 . d3:2 . a2:2 . g1:2 . d2:2 . g2:2 . f2:2 . c2:2 . g2:2 . e2:2 . c2:2 . g#2:2 . b2:2 . d3:2 . b2:2 . a1:2 . e2:2 . a2:2 . c3:2 . e2:2 . g1:2 . d2:2 . f2:2 . g2:2 . b2:2 .
-track hat hat [x . x x]*32
-track snare snare [. . . . x . . . . . . . x . . .]*8
-track kick kick [x . . . . . x . . . x . . . . .]*8
-track brass brass . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . g4+b4+d5:2 . . . f4+a4+c5:2 . . . e4+g4+b4:4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . a4+c5+e5:2 . . . g4+b4+d5:2 . . . f4+a4+b4+d5:4 . . . . . . . .
-track lead lead e5:2 g5:2 a5:2 c6:2 a5:2 g5:2 e5:2 d5:2 e5:4 . . c5:2 d5:2 e5:2 g5:2 a5:6 . . g5:2 e5:2 d5:2 c5:2 d5:2 e5:2 g5:4 e5:4 c5:4 d5:4 e5:2 g5:2 a5:2 c6:2 d6:2 c6:2 a5:2 g5:2 a5:4 . . e5:2 g5:2 a5:2 b5:2 c6:4 b5:2 a5:2 g#5:2 e5:2 d5:4 e5:2 g5:2 a5:2 c6:2 e6:4 d6:2 c6:2 a5:2 g5:2 f5:2 d5:2 b4:2 d5:2 f5:2 g5:2
-mood calm keys bass hat snare kick brass:.8 lead lp 11000
-mood cabinet keys:.85 bass hat:.9 snare:.8 kick brass:.7 lead:.85 lp 9500`;
+// Chill lofi casino track (pass 5), written in Tunescript and rendered offline by the
+// Audio System's synthTune. Slow relaxed tempo (bpm 76), 4-bar seamless loop: warm rhodes
+// 9th chords, mellow sine bass, laid-back beat, soft low-passed tone, subtle vinyl texture.
+const DECO_TUNE = `bpm 76; seed 11; bars 4; vol 1.7
+inst rhodes fm 1 1.1 a .012 d 1.6 s .45 r .9 lp 2100 v .55 wet .35 det 5 vib 4.2 .08 pan -.1
+inst bass sine a .02 d 1.2 s .6 r .4 lp 700 v 1.1
+inst kick kick v .34 lp 1800
+inst snare snare v .13 lp 2600 wet .25 pan .08
+inst hat hat v .11 lp 5200 hum .012 pan .22
+inst vinyl noise d .03 v .035 lp 3800 hum .02
+track keys rhodes f3+a3+c4+e4+g4:12 . . . . a3+c4+e4+g4+b4:4 d3+f3+a3+c4+e4:12 . . . . d3+f3+a3+c4+e4:4 a#2+d3+f3+a3+c4:12 . . . . a#2+d3+f3+a3:4 c3+e3+a#3+d4+g4:10 . . . . . c3+f3+a3+d4:6
+track bass bass f1:8 . c2:6 . . d2:8 . a1:6 . . a#1:8 . f1:6 . . c2:8 . g1:4 a1:4 .
+track kick kick x . . . . . . . . . x . . . . . x . . . . . . . . . x . . x . .
+track snare snare . . . . x . . . . . . . x . . .
+track hat hat x . . x . . x . x . . x . . x .
+track vinyl vinyl [x x x x x x x x x x x x x x x x]`;
 
 
 // ---------- Cinematic Kit v1 Peak Showcase Script (1280x720 world) ----------
@@ -1347,10 +1344,12 @@ function firstLookReels() {
       const si = Math.max(0, syms.indexOf(FIRST_LOOK_GRID[r][y]));
       const col = si % 4;
       const row = Math.floor(si / 4);
-      const left = ((REEL_X0 + r * REEL_PITCH_X) / W) * 100;
-      const top = ((REEL_Y0 + y * REEL_PITCH_Y) / H) * 100;
-      const w = (SYM_W / W) * 100;
-      const h = (SYM_H / H) * 100;
+      // Pass 6: square tiles at native aspect, centred in the same reel cell.
+      const side = Math.min(SYM_W, SYM_H);
+      const left = ((REEL_X0 + r * REEL_PITCH_X + (SYM_W - side) * 0.5) / W) * 100;
+      const top = ((REEL_Y0 + y * REEL_PITCH_Y + (SYM_H - side) * 0.5) / H) * 100;
+      const w = (side / W) * 100;
+      const h = (side / H) * 100;
       out += `<div class="peak-look-sym" data-cell="${r},${y}" style="left:${left.toFixed(3)}%;top:${top.toFixed(3)}%;width:${w.toFixed(3)}%;height:${h.toFixed(3)}%;background-position:${(col / 3) * 100}% ${(row / 2) * 100}%;"></div>`;
     }
   }
@@ -1609,18 +1608,19 @@ function renderFloorWorld(hidePacificLock) {
     const sl = FLOOR_SLOTS[i];
     const locked = G.level < m.unlockLv && !(hidePacificLock && i === 5);
     const img = ASSETS["fcab_" + m.id];
-    contactShadow(ctx, sl.x, sl.y + sl.h * 0.44, sl.w * 0.48, 0.4);
+    const cabSize = floorCabSize(img, sl);
+    contactShadow(ctx, sl.x, sl.y + sl.h * 0.44, cabSize.w * 0.48, 0.4);
     if (img) {
       drawSprite(ctx, img, sl.x, sl.y, {
-        w: sl.w,
-        h: sl.h,
+        w: cabSize.w,
+        h: cabSize.h,
         anchorX: 0.5,
         anchorY: 0.5,
         alpha: locked ? 0.68 : 1,
       });
     }
     if (locked && ASSETS.prop_padlock) {
-      drawSprite(ctx, ASSETS.prop_padlock, sl.x, sl.y - 12, { w: 54, h: 58, anchorX: 0.5, anchorY: 0.5 });
+      drawSprite(ctx, ASSETS.prop_padlock, sl.x, sl.y - 12, { w: 58 * padlockAspect(), h: 58, anchorX: 0.5, anchorY: 0.5 });
     }
     if (S.scene === "floor") {
       if (i === S.near || i === S.hoverCab) {
@@ -1673,14 +1673,37 @@ function renderFloorWorld(hidePacificLock) {
   }
 }
 
+// Pass 6: keep each floor cabinet at its image's native aspect, fitted inside its FLOOR_SLOTS box (same centre).
+function floorCabSize(img, sl) {
+  const iw = img ? (img.naturalWidth || img.width || 0) : 0;
+  const ih = img ? (img.naturalHeight || img.height || 0) : 0;
+  if (!(iw > 0 && ih > 0)) return { w: sl.w, h: sl.h };
+  const a = iw / ih;
+  let h = sl.h;
+  let w = h * a;
+  if (w > sl.w) { w = sl.w; h = w / a; }
+  return { w, h };
+}
+function padlockAspect() {
+  const img = ASSETS.prop_padlock;
+  const iw = img ? (img.naturalWidth || img.width || 0) : 0;
+  const ih = img ? (img.naturalHeight || img.height || 0) : 0;
+  return iw > 0 && ih > 0 ? iw / ih : 352 / 467;
+}
+
+// Pass 6: symbol cells are square (288x288); draw them square at native aspect, centred in the reel cell.
 function drawSymbolTile(sheet, symIdx, x, y, w, h, alpha) {
   if (!sheet) return;
   const fw = Math.round((sheet.naturalWidth || sheet.width || 576) / 4);
   const fh = Math.round((sheet.naturalHeight || sheet.height || 432) / 3);
+  const side = Math.min(w, h * (fw / fh));
+  const sq = side * (fh / fw);
+  x = x + (w - side) * 0.5;
+  y = y + (h - sq) * 0.5;
   drawSpriteFrame(ctx, sheet, symIdx, fw, fh, x, y, {
     cols: 4,
-    w,
-    h,
+    w: side,
+    h: sq,
     anchorX: 0,
     anchorY: 0,
     alpha: alpha !== undefined ? alpha : 1,
@@ -1826,7 +1849,7 @@ function renderPeak() {
         if (t >= 12.0 && t < 13.5 && ASSETS.prop_padlock) {
           const k = (t - 12.0) / 1.5;
           withTransform(ctx, PS_POS.x + k * 28, PS_POS.y - 12 + k * k * 210, k * 2.2, 1, 1, () => {
-            drawSprite(ctx, ASSETS.prop_padlock, 0, 0, { w: 54, h: 58, anchorX: 0.5, anchorY: 0.5, alpha: 1 - k });
+            drawSprite(ctx, ASSETS.prop_padlock, 0, 0, { w: 58 * padlockAspect(), h: 58, anchorX: 0.5, anchorY: 0.5, alpha: 1 - k });
           });
         }
       });
