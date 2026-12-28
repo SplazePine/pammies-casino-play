@@ -143,20 +143,18 @@ mood cabinet keys:.8 bass ride:.7 brush:.6 kick:.6 lp 7000`;
 
 // Chill lofi casino track (pass 5), written in Tunescript and rendered offline by the
 // Audio System's synthTune. Slow relaxed tempo (bpm 76), 4-bar seamless loop: warm rhodes
-// 9th chords, mellow sine bass, laid-back beat, soft low-passed tone, subtle vinyl texture.
+// 9th chords, mellow sine bass, laid-back beat, soft low-passed tone. Pass 7 removed the vinyl noise layer.
 const DECO_TUNE = `bpm 76; seed 11; bars 4; vol 1.7
 inst rhodes fm 1 1.1 a .012 d 1.6 s .45 r .9 lp 2100 v .55 wet .35 det 5 vib 4.2 .08 pan -.1
 inst bass sine a .02 d 1.2 s .6 r .4 lp 700 v 1.1
 inst kick kick v .34 lp 1800
 inst snare snare v .13 lp 2600 wet .25 pan .08
 inst hat hat v .11 lp 5200 hum .012 pan .22
-inst vinyl noise d .03 v .035 lp 3800 hum .02
 track keys rhodes f3+a3+c4+e4+g4:12 . . . . a3+c4+e4+g4+b4:4 d3+f3+a3+c4+e4:12 . . . . d3+f3+a3+c4+e4:4 a#2+d3+f3+a3+c4:12 . . . . a#2+d3+f3+a3:4 c3+e3+a#3+d4+g4:10 . . . . . c3+f3+a3+d4:6
 track bass bass f1:8 . c2:6 . . d2:8 . a1:6 . . a#1:8 . f1:6 . . c2:8 . g1:4 a1:4 .
 track kick kick x . . . . . . . . . x . . . . . x . . . . . . . . . x . . x . .
 track snare snare . . . . x . . . . . . . x . . .
-track hat hat x . . x . . x . x . . x . . x .
-track vinyl vinyl [x x x x x x x x x x x x x x x x]`;
+track hat hat x . . x . . x . x . . x . . x .`;
 
 
 // ---------- Cinematic Kit v1 Peak Showcase Script (1280x720 world) ----------
@@ -379,7 +377,7 @@ function unlockAudio() {
   if (!audioUnlocked) {
     audioUnlocked = true;
     applyAudioSettings();
-    playSfx("amb_room");
+    // Pass 7: the looping amb_room noise bed is no longer started (it played a continuous static fizz).
     S.ambT = 0.6;
   }
 }
