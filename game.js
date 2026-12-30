@@ -512,6 +512,8 @@ const dom = {
   btnBetUp: document.getElementById("btn-bet-up"),
   btnTurbo: document.getElementById("btn-turbo"),
   btnSpin: document.getElementById("btn-spin"),
+  btnAuto: document.getElementById("btn-auto"),
+  autoPop: document.getElementById("auto-pop"),
   btnMute: document.getElementById("btn-mute"),
   btnMenu: document.getElementById("btn-menu"),
   btnResume: document.getElementById("btn-resume"),
@@ -585,8 +587,14 @@ function syncDom() {
     setTxt(dom.win, fmt(c.shown));
     setTxt(dom.cabStatus, c.statusText || (c.ui.title + " · " + c.ui.tag));
     dom.btnSpin.textContent = c.phase === "idle" ? "Spin" : c.phase === "spin" ? "Skip" : "Next";
-    dom.btnBetDn.disabled = c.phase !== "idle";
-    dom.btnBetUp.disabled = c.phase !== "idle";
+    dom.btnBetDn.disabled = c.phase !== "idle" || AUTO.on;
+    dom.btnBetUp.disabled = c.phase !== "idle" || AUTO.on;
+    if (dom.btnAuto) {
+      setTxt(dom.btnAuto, AUTO.on ? "Stop " + AUTO.left : "Auto");
+      dom.btnAuto.classList.toggle("running", AUTO.on);
+      dom.btnAuto.setAttribute("aria-pressed", AUTO.on ? "true" : "false");
+    }
+    if (dom.autoPop) dom.autoPop.classList.toggle("open", AUTO.pop && !AUTO.on);
     syncMeters(c);
     syncReelValues(c);
     syncBonusOverlay(c);
@@ -652,6 +660,7 @@ const flow = sceneManager.createSceneManager({
     if (audio && audio.music && typeof audio.music.mood === "function") {
       try { audio.music.mood(S.scene.startsWith("m:") ? "cabinet" : "calm"); } catch (_) {}
     }
+    if (AUTO.on || AUTO.pop) { AUTO.on = false; AUTO.left = 0; AUTO.armed = false; AUTO.pop = false; AUTO.wait = 0; }
     if (S.scene.startsWith("m:")) {
       mountCabinet(S.scene.slice(2));
     } else {
@@ -703,6 +712,90 @@ function mountCabinet(id) {
     statusText: MUI[id].title + " · " + MUI[id].tag,
   };
   playSfx("sit_chime");
+}
+
+
+// ---------- AUTO (autoplay), matching the old Slotty Pammies AUTO button ----------
+// AUTO opens a chooser (10 / 25 / 50 / 100 / 250). While running the button reads "STOP n"
+// and counts down. It stops when clicked again, when the count runs out, on low coins,
+// after a feature or a big win, and when leaving the cabinet. Bet is locked while running.
+// Pacing uses the game's own sim clock (dt in stepCabinet); spins go through cabSpin().
+const AUTO_COUNTS = [10, 25, 50, 100, 250];
+const AUTO_GAP = 0.45;
+const AUTO = { on: false, left: 0, pop: false, wait: 0, armed: false };
+
+function autoFeature(o) {
+  if (!o) return false;
+  if (o.freeSpins || o.freeGames || o.pick || o.lock) return true;
+  const ex = o.extras || {};
+  return ["coinDrop", "pickBonus", "progressive", "wheel", "trail", "scratch"].some((k) => !!ex[k]);
+}
+
+function autoClosePop() {
+  if (!AUTO.pop) return;
+  AUTO.pop = false;
+  syncDom();
+}
+
+function autoStop(reason) {
+  const was = AUTO.on;
+  AUTO.on = false;
+  AUTO.left = 0;
+  AUTO.wait = 0;
+  AUTO.armed = false;
+  AUTO.pop = false;
+  if (was && reason) showToast("AUTO stopped: " + reason + ".");
+  syncDom();
+}
+
+function autoStart(n) {
+  if (!S.cab || !AUTO_COUNTS.includes(n)) return;
+  AUTO.pop = false;
+  if (G.coins < G.bet) {
+    showToast("Not enough play coins for this bet — lower your bet");
+    syncDom();
+    return;
+  }
+  AUTO.on = true;
+  AUTO.left = n;
+  AUTO.wait = 0;
+  AUTO.armed = false;
+  playSfx("ui_click");
+  syncDom();
+}
+
+function autoPressed() {
+  playSfx("ui_click");
+  if (AUTO.on) { autoStop(null); return; }
+  AUTO.pop = !AUTO.pop;
+  syncDom();
+}
+
+// Called every cabinet tick with sim dt.
+function autoTick(dt) {
+  const c = S.cab;
+  if (!AUTO.on || !c) return;
+  // A feature or big win ends autoplay as soon as its reels land, while it plays out.
+  if (AUTO.armed && c.phase === "present" && c.o) {
+    if (autoFeature(c.o)) { autoStop("a feature"); return; }
+    if (c.o.winTier && c.o.winTier.level >= 2) { autoStop("a big win"); return; }
+  }
+  if (c.phase !== "idle") return;
+  if (AUTO.armed) {
+    AUTO.armed = false;
+    const o = c.o;
+    if (AUTO.left <= 0) { autoStop(null); return; }
+    if (autoFeature(o)) { autoStop("a feature"); return; }
+    if (o && o.winTier && o.winTier.level >= 2) { autoStop("a big win"); return; }
+    AUTO.wait = AUTO_GAP;
+    return;
+  }
+  if (G.coins < G.bet) { autoStop("low on coins"); return; }
+  if (AUTO.wait > 0) { AUTO.wait -= dt; return; }
+  AUTO.left -= 1;
+  AUTO.armed = true;
+  cabSpin();
+  syncDom();
 }
 
 function cabSpin() {
@@ -933,6 +1026,7 @@ function finishSpin(c) {
 function stepCabinet(dt) {
   const c = S.cab;
   if (!c) return;
+  autoTick(dt);
   if (input.pressed("turbo")) {
     G.turbo = !G.turbo;
     playSfx("turbo_zip");
@@ -940,7 +1034,11 @@ function stepCabinet(dt) {
     syncDom();
   }
   if (c.phase === "idle") {
-    if (input.pressed("spin") || input.pressed("act")) return cabSpin();
+    if (input.pressed("spin") || input.pressed("act")) {
+      if (AUTO.on) autoStop(null);
+      return cabSpin();
+    }
+    if (AUTO.on) return;
     if (input.pressed("betup")) {
       const i = c.def.bets.indexOf(G.bet);
       G.bet = c.def.bets[Math.min(c.def.bets.length - 1, i + 1)];
@@ -1975,6 +2073,7 @@ canvas.addEventListener("pointerdown", (ev) => {
     return;
   }
   if (S.scene.startsWith("m:") && S.cab) {
+    if (AUTO.on) autoStop(null);
     if (S.cab.phase === "idle") cabSpin();
     else if (S.cab.phase === "spin") S.cab.timer.skip();
     else if (S.cab.phase === "present" && S.cab.cur) {
@@ -1993,7 +2092,7 @@ canvas.addEventListener("pointerdown", (ev) => {
 dom.btnEnter.addEventListener("click", () => { playSfx("ui_click"); flow.play("floor"); });
 dom.btnFloor.addEventListener("click", () => { playSfx("ui_click"); flow.play("floor"); });
 dom.btnBetDn.addEventListener("click", () => {
-  if (!S.cab || S.cab.phase !== "idle") return;
+  if (!S.cab || S.cab.phase !== "idle" || AUTO.on) return;
   const i = S.cab.def.bets.indexOf(G.bet);
   G.bet = S.cab.def.bets[Math.max(0, i - 1)];
   playSfx("bet_dn");
@@ -2001,12 +2100,16 @@ dom.btnBetDn.addEventListener("click", () => {
   syncDom();
 });
 dom.btnBetUp.addEventListener("click", () => {
-  if (!S.cab || S.cab.phase !== "idle") return;
+  if (!S.cab || S.cab.phase !== "idle" || AUTO.on) return;
   const i = S.cab.def.bets.indexOf(G.bet);
   G.bet = S.cab.def.bets[Math.min(S.cab.def.bets.length - 1, i + 1)];
   playSfx("bet_up");
   saveState();
   syncDom();
+});
+if (dom.btnAuto) dom.btnAuto.addEventListener("click", () => { autoPressed(); });
+if (dom.autoPop) dom.autoPop.querySelectorAll("[data-auto-count]").forEach((b) => {
+  b.addEventListener("click", () => { autoStart(Number(b.getAttribute("data-auto-count"))); });
 });
 dom.btnTurbo.addEventListener("click", () => {
   G.turbo = !G.turbo;
@@ -2016,6 +2119,8 @@ dom.btnTurbo.addEventListener("click", () => {
 });
 dom.btnSpin.addEventListener("click", () => {
   if (!S.cab) return;
+  if (AUTO.on) autoStop(null);
+  else if (AUTO.pop) autoClosePop();
   if (S.cab.phase === "idle") cabSpin();
   else if (S.cab.phase === "spin") S.cab.timer.skip();
   else if (S.cab.phase === "present" && S.cab.cur) {
