@@ -94,35 +94,35 @@ bus sfx 1.15
 bus music 1
 bus amb .9
 room 1.6 .22
-snd ui_click square f 2600 d .018 v .35 lp 7000 + sine f 1300>700 d .05 v .4 + noise hp 5000 d .012 v .25 v 1 max 6 wet .05
-snd bet_up tri f g5 d .07 v .7 + square f g6 d .03 v .16 lp 6000 + sine f d6 t .04 d .09 v .4 max 6
-snd bet_dn tri f d5 d .07 v .7 + square f d6 d .03 v .16 lp 6000 + sine f a4 t .04 d .09 v .4 max 6
-snd sit_chime sine f c6,e6,g6 a .004 d .7 v .5 + tri f c7 t .09 d .5 v .3 + sine f g6 t .18 d .6 v .3 wet .3 max 2
-snd turbo_zip saw f 260>2600 d .16 v .3 lp 5000 + noise bp 900>7000 q 2 d .13 v .45 max 2
-snd reel_whir square f 640 d .012 x 14 .05 jit .004 v .3 lp 3800 + noise bp 1100 q 1.4 a .03 h .62 d .08 v .4 + sine f 92 a .03 h .62 d .08 v .35 loop .7 max 2 wet 0
-snd stop1 noise lp 2200>160 d .09 v .7 + sine f 150>58 d .17 v .72 + square f 2500 d .012 v .3 lp 7000 max 6 wet .06
-snd stop2 noise lp 2300>170 d .09 v .7 + sine f 165>62 d .17 v .72 + square f 2800 d .012 v .3 lp 7000 max 6 wet .06
-snd stop3 noise lp 2400>180 d .09 v .7 + sine f 182>66 d .17 v .72 + square f 3100 d .012 v .3 lp 7000 max 6 wet .06
-snd stop4 noise lp 2500>190 d .09 v .7 + sine f 200>70 d .17 v .72 + square f 3450 d .012 v .3 lp 7000 max 6 wet .06
-snd stop5 noise lp 2600>200 d .09 v .7 + sine f 220>74 d .17 v .72 + square f 3800 d .012 v .3 lp 7000 max 6 wet .06
-snd scat1 sine f e6 d .7 v .7 + tri f e7 d .3 v .3 + noise hp 6500 d .04 v .3 wet .35 max 3
-snd scat2 sine f a6 d .8 v .75 + tri f a7 d .35 v .32 + sine f e6 t .05 d .6 v .35 + noise hp 6500 d .04 v .3 wet .35 max 3
-snd scat3 sine f c6,e6,g6,c7 d 1.6 v .75 + tri f c6 x 8 .06 step 3 d .25 v .4 + square f c7 t .45 d .5 v .14 lp 6000 + noise hp 5000 d .3 v .25 wet .4 max 2
-snd antic_riser saw f 180>1100 a 1.3 h .1 d .25 v .32 lp 700>5000 + noise bp 1500>9000 q 2 a 1.3 d .2 v .34 + sine f 70 x 16 .09 d .05 v .55 max 1 wet .2
-snd win_chime sine f c6 x 4 .075 step 4 d .35 v .6 + tri f c7 t .3 d .7 v .3 + sine f g6 t .3 d .7 v .3 wet .3 max 2
-snd coin_clink square f 3300 d .028 v .3 lp 9000 + sine f 5300>4900 d .14 v .4 + tri f 2700 d .09 v .25 vary 3 .3 max 12 wet .15
-snd fan_big saw f c5,e5,g5 a .02 h .25 d .6 v .32 lp 3200 + saw f c6 t .3 a .02 h .3 d .8 v .3 lp 3600 + sine f c6 x 6 .08 step 4 d .3 v .4 + noise hp 6000 t .3 d .5 v .2 wet .35 max 1
-snd fan_huge saw f c5,e5,g5,c6 a .02 h .2 d .5 v .34 lp 3400 + saw f d5,f5,a5 t .28 a .02 h .2 d .4 v .3 lp 3400 + saw f e5,g5,c6,e6 t .56 a .02 h .5 d 1 v .36 lp 4000 + sine f c6 x 10 .07 step 2 d .3 v .38 + noise hp 5000 t .56 d .8 v .25 wet .4 max 1
-snd fan_mega sine f 55>40 d .6 v .8 + saw f c4,g4,c5,e5 a .02 h .4 d .6 v .34 lp 3000 + saw f d4,a4,d5,f5 t .45 a .02 h .3 d .5 v .32 lp 3200 + saw f e4,c5,e5,g5,c6 t .9 a .02 h .8 d 1.4 v .4 lp 4200 + sine f c6 x 16 .06 step 2 d .3 v .36 + noise hp 4000 t .9 d 1.2 v .3 wet .45 max 1
-snd wheel_tick square f 1900 d .014 v .45 lp 8000 + noise hp 3500 d .01 v .35 + sine f 900 d .03 v .25 max 10
-snd reveal_pop sine f 280>1300 d .08 v .7 + noise hp 4500 d .05 v .35 + tri f c7 t .05 d .25 v .3 max 6 wet .2
-snd levelup saw f g4,c5,e5 a .02 h .15 d .3 v .3 lp 3000 + saw f a4,d5,f5 t .2 a .02 h .15 d .3 v .3 lp 3000 + saw f c5,e5,g5,c6 t .4 a .02 h .6 d 1.2 v .38 lp 4200 + sine f c7 x 6 .07 step 5 t .4 d .4 v .35 wet .4 max 1
-snd unlock_fan noise lp 4000>300 d .35 v 1 + square f 1200>300 d .2 v .25 lp 5000 + saw f c5,e5,g5 t .3 a .02 h .2 d .4 v .32 lp 3400 + saw f c5,f5,a5 t .55 a .02 h .2 d .4 v .32 lp 3400 + saw f d5,g5,b5,d6 t .8 a .02 h .7 d 1.4 v .4 lp 4400 + sine f g6 x 10 .07 step 2 t .8 d .35 v .36 wet .45 max 1
+sample ui_click ui_click max 6 wet 0.025
+sample bet_up bet_up max 6 wet 0.11
+sample bet_dn bet_dn max 6 wet 0.11
+sample sit_chime sit_chime max 2 wet 0.15
+sample turbo_zip turbo_zip max 2 wet 0.11
+sample reel_whir reel_whir max 2 wet 0 loop
+sample stop1 stop1 max 6 wet 0.03
+sample stop2 stop2 max 6 wet 0.03
+sample stop3 stop3 max 6 wet 0.03
+sample stop4 stop4 max 6 wet 0.03
+sample stop5 stop5 max 6 wet 0.03
+sample scat1 scat1 max 3 wet 0.175
+sample scat2 scat2 max 3 wet 0.175
+sample scat3 scat3 max 2 wet 0.2
+sample antic_riser antic_riser max 1 wet 0.1
+sample win_chime win_chime max 2 wet 0.15
+sample coin_clink coin_clink max 3 wet 0.075
+sample fan_big fan_big max 1 wet 0.175
+sample fan_huge fan_huge max 1 wet 0.2
+sample fan_mega fan_mega max 1 wet 0.225
+sample wheel_tick wheel_tick max 10 wet 0.11
+sample reveal_pop reveal_pop max 6 wet 0.1
+sample levelup levelup max 1 wet 0.2
+sample unlock_fan unlock_fan max 1 wet 0.225
 snd amb_room noise lp 520 a .4 h 2.2 d .4 v .16 + noise bp 1400 q .6 a .4 h 2.2 d .4 v .05 bus amb loop 2.6 max 1 wet .3
-snd amb_slots sine f c6 x 5 .11 step 4 d .25 v .16 lp 4000 + tri f g6 t .55 d .6 v .1 bus amb wet .7 max 3
-snd amb_slots2 sine f e6 x 7 .09 step 3 d .2 v .14 lp 3800 + sine f c7 t .7 d .5 v .1 bus amb wet .7 max 3
-snd amb_coins sine f 5100>4700 d .12 v .1 x 6 .07 jit .03 + square f 3200 d .02 v .06 x 6 .07 jit .03 lp 7000 bus amb wet .6 max 3
-snd amb_bell sine f a5,e6 d 1.1 v .1 + sine f a6 d .6 v .05 bus amb wet .8 max 2
+sample amb_slots amb_slots bus amb max 3 wet 0.35
+sample amb_slots2 amb_slots2 bus amb max 3 wet 0.35
+sample amb_coins amb_coins bus amb max 3 wet 0.3
+sample amb_bell amb_bell bus amb max 2 wet 0.4
 `;
 
 const CASINO_TUNE = `bpm 104; seed 21; bars 4; vol 1.9
@@ -261,6 +261,10 @@ action turbo KeyT
 
 // ---------- Engine Audio System (s1 Casino Soundscape) ----------
 const PLAYS = {};
+const sfxSamples = Object.create(null);
+const sfxPending = new Map();
+const sfxLoadErrors = [];
+let sfxLoading = null;
 let audio = null;
 // Engine audio (SFX + ambience) plays through a master gain so mute silences already-scheduled
 // buffers immediately; the adapter otherwise schedules them slightly ahead of playback.
@@ -271,7 +275,27 @@ try {
   if (AC0) {
     engineAC = new AC0();
     engineOut = engineAC.createGain();
-    engineOut.connect(engineAC.destination);
+    // Keep simultaneous effects (for example, skipped reels) below clipping.
+    // Signals below 0.6 pass unchanged; louder sums are smoothly limited.
+    if (typeof engineAC.createWaveShaper === "function") {
+      const pre = engineAC.createGain();
+      pre.gain.value = 0.125; // Allow peaks up to 8 into the shaper's -1..1 input range.
+      const limiter = engineAC.createWaveShaper();
+      const curve = new Float32Array(8193);
+      for (let i = 0; i < curve.length; i++) {
+        const x = (i / (curve.length - 1) * 2 - 1) * 8;
+        const a = Math.abs(x);
+        const y = a <= 0.6 ? a : 0.6 + 0.34 * Math.tanh((a - 0.6) / 0.34);
+        curve[i] = Math.sign(x) * y;
+      }
+      limiter.curve = curve;
+      limiter.oversample = "none";
+      engineOut.connect(pre);
+      pre.connect(limiter);
+      limiter.connect(engineAC.destination);
+    } else {
+      engineOut.connect(engineAC.destination);
+    }
   }
 } catch (_) { engineAC = null; engineOut = null; }
 let audioUnlocked = false;
@@ -280,7 +304,10 @@ let audioClockLive = false;
 try {
   audio = audioSystem.createAudio(
     { sound: CASINO_SOUND, tunes: { casino: CASINO_TUNE } },
-    { ac: () => engineAC, out: engineOut }
+    { ac: () => engineAC, out: engineOut, assets: {
+      get: (key) => sfxSamples[key] || null,
+      has: (key) => Object.prototype.hasOwnProperty.call(sfxSamples, key),
+    } }
   );
   // Old Tunescript music path removed (pass 4b); the new track plays through startDecoMusic().
 } catch (_) {
@@ -310,10 +337,52 @@ function applyAudioSettings() {
 function playSfx(name, opts) {
   PLAYS[name] = (PLAYS[name] || 0) + 1;
   if (G.settings.mute || !audio || typeof audio.play !== "function") return;
+  const sp = audio.spec && audio.spec.snd[name];
+  if (sp && sp.sample && !sfxSamples[sp.sample]) {
+    // The engine caches missing samples, so hold early triggers until their WAV is decoded.
+    if (!sfxLoadErrors.includes(name)) {
+      const q = sfxPending.get(name) || [];
+      q.push({ opts, at: S.t });
+      while (q.length > 2) q.shift();
+      sfxPending.set(name, q);
+    }
+    return;
+  }
   try { audio.play(name, opts); } catch (_) {}
 }
 
+function loadCasinoSfx() {
+  if (sfxLoading) return sfxLoading;
+  if (!audio) return Promise.resolve();
+  const entries = Object.values(audio.spec.snd).filter((sp) => sp.sample);
+  sfxLoading = Promise.all(entries.map(async (sp) => {
+    try {
+      const url = new URL("./audio/sfx/" + sp.sample + ".wav?v=sfx1", import.meta.url);
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const decoded = audioSystem.decodeWav(await response.arrayBuffer());
+      if (!decoded) throw new Error("invalid WAV");
+      sfxSamples[sp.sample] = decoded;
+      const waiting = sfxPending.get(sp.name) || [];
+      sfxPending.delete(sp.name);
+      if (!G.settings.mute) {
+        for (const item of waiting) {
+          if (sp.loop || S.t - item.at <= 0.5) {
+            try { audio.play(sp.name, item.opts); } catch (_) {}
+          }
+        }
+      }
+    } catch (e) {
+      sfxLoadErrors.push(sp.name);
+      sfxPending.delete(sp.name);
+      console.error("Could not load sound effect " + sp.name + ": " + (e && e.message ? e.message : e));
+    }
+  }));
+  return sfxLoading;
+}
+
 function stopSfx(name) {
+  if (name) sfxPending.delete(name); else sfxPending.clear();
   if (!audio || typeof audio.stop !== "function") return;
   try { audio.stop(name); } catch (_) {}
 }
@@ -2168,11 +2237,13 @@ loop.on("render", () => render());
 async function boot() {
   syncDom();
   if (!Q.has("robot")) loop.start();
+  const soundLoading = loadCasinoSfx();
   try {
     ASSETS = await loadAssets(ASSET_MANIFEST);
   } catch (_) {
     ASSETS = {};
   }
+  await soundLoading;
   allLoaded = true;
   syncDom();
   render();
@@ -2210,6 +2281,8 @@ window.__pc = {
     mute: !!G.settings.mute,
     buses: [G.settings.music, G.settings.sfx],
     unlocked: audioUnlocked,
+    samples: Object.keys(sfxSamples),
+    sampleErrors: sfxLoadErrors.slice(),
   }),
   // ROBOT-ONLY helper: advance a machine's frozen session to spin index n without presenting
   fastForward(id, n) {
