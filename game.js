@@ -108,6 +108,9 @@ sample stop5 stop5 max 6 wet 0.03
 sample scat1 scat1 max 3 wet 0.175
 sample scat2 scat2 max 3 wet 0.175
 sample scat3 scat3 max 2 wet 0.2
+sample fs_start fs_start max 1 wet 0.2
+sample fs_fishing fs_fishing max 1 wet 0.2
+sample fs_splash fs_splash max 1 wet 0.2
 sample antic_riser antic_riser max 1 wet 0.1
 sample win_chime win_chime max 2 wet 0.15
 sample coin_clink coin_clink max 3 wet 0.075
@@ -357,7 +360,7 @@ function loadCasinoSfx() {
   const entries = Object.values(audio.spec.snd).filter((sp) => sp.sample);
   sfxLoading = Promise.all(entries.map(async (sp) => {
     try {
-      const url = new URL("./audio/sfx/" + sp.sample + ".wav?v=sfx1", import.meta.url);
+      const url = new URL("./audio/sfx/" + sp.sample + ".wav?v=favsfx1", import.meta.url);
       const response = await fetch(url);
       if (!response.ok) throw new Error("HTTP " + response.status);
       const decoded = audioSystem.decodeWav(await response.arrayBuffer());
@@ -976,6 +979,8 @@ function buildQueue(c) {
   c.queue = q;
 }
 
+// Pine favorites (2026-12-30): per-cabinet free-spins start sample; other cabinets use fs_start.
+const FS_START_SFX = { brandons_fishing_hole: "fs_fishing", pacific_sundown: "fs_splash" };
 function celebrate(c, sndName, tierLevel) {
   if (typeof fx.burst === "function") {
     // Effects System burst(name, x, y, opts): first argument is a preset name.
@@ -1009,7 +1014,7 @@ function nextItem(c) {
     c.statusText = it.tier.name + " · +" + fmt(c.o.coins) + " COINS!";
     events.emit("win:tier", { id: c.id, tier: it.tier.name, level: it.tier.level, coins: c.o.coins });
   } else if (it.kind === "fsIntro") {
-    celebrate(c, "scat3", 1);
+    celebrate(c, FS_START_SFX[c.id] || "fs_start", 1);
     c.statusText = it.name + "! · " + it.n + " FREE " + (it.name === "BIG CAT" ? "GAMES" : "SPINS");
   } else if (it.kind === "wins") {
     if (c.o.total >= 1) celebrate(c, "win_chime", 0);
